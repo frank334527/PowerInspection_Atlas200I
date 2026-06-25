@@ -1,0 +1,119 @@
+{
+  "devices": {
+    "glass_insulator": "玻璃绝缘子",
+    "lightning_suspension_fitting": "避雷线悬垂金具",
+    "polymer_insulator_upper_ring": "复合绝缘子上端挂环",
+    "clamp": "线夹",
+    "suspension_yoke_plate": "悬垂联板"
+  },
+  "faults": {
+    "good": {
+      "fault_name_cn": "正常",
+      "risk_level": "正常",
+      "possible_causes": "设备外观和运行状态未见明显异常，当前检测结果符合正常巡检状态。",
+      "impact_analysis": "暂无明显运行影响，建议保持周期性巡检和台账记录。",
+      "inspection_steps": ["核对设备编号、线路名称和杆塔编号", "复核检测图片与现场设备是否一致", "记录本次正常巡检结果"],
+      "repair_actions": ["无需立即维修", "按计划继续开展例行巡检", "保持设备运行状态跟踪"],
+      "safety_notes": ["按常规巡检安全要求执行", "现场观察时保持安全距离"],
+      "tools_required": ["巡检终端", "望远镜", "记录表"],
+      "suggested_deadline": "按计划巡检",
+      "work_order_priority": "无需生成工单"
+    },
+    "unknown": {
+      "fault_name_cn": "未知",
+      "risk_level": "未知",
+      "possible_causes": "当前设备或故障类型未命中知识库，可能是模型输出异常、现场遮挡或设备类型未配置。",
+      "impact_analysis": "无法准确判断缺陷影响，需要人工复核后再确定处理方式。",
+      "inspection_steps": ["复核原始图片和检测结果图", "核对设备类型和故障状态", "必要时安排现场复拍"],
+      "repair_actions": ["提交人工复核", "补充现场信息后再生成维修方案"],
+      "safety_notes": ["未知风险按保守原则处理", "现场复核应遵守电力安全作业规程"],
+      "tools_required": ["巡检终端", "相机", "绝缘安全防护用品"],
+      "suggested_deadline": "建议人工复核",
+      "work_order_priority": "人工确认"
+    }
+  },
+  "knowledge": {
+    "glass_insulator": {
+      "missing_cap": {
+        "fault_name_cn": "缺帽",
+        "risk_level": "高风险",
+        "possible_causes": "长期振动、老化松动、外力碰撞或安装紧固不到位可能导致绝缘子端部缺帽。",
+        "impact_analysis": "缺帽可能降低绝缘子机械稳定性和绝缘可靠性，严重时可能诱发放电、闪络或部件脱落。",
+        "inspection_steps": ["核对缺帽位置和相别", "观察绝缘子串是否有裂纹、放电痕迹或松脱", "结合历史巡检记录确认缺陷是否扩大"],
+        "repair_actions": ["安排人工复核", "根据缺陷程度补装或更换相关部件", "处理后复拍并更新设备台账"],
+        "safety_notes": ["高风险缺陷应避免带电近距离接触", "登塔或高空作业前落实停电、验电和接地措施", "风雨天气不宜开展高处维修"],
+        "tools_required": ["绝缘防护用品", "扭矩扳手", "备用帽件", "高空作业安全带", "拍照终端"],
+        "suggested_deadline": "24小时内复核，必要时尽快处理",
+        "work_order_priority": "紧急"
+      }
+    },
+    "lightning_suspension_fitting": {
+      "rust": {
+        "fault_name_cn": "锈蚀",
+        "risk_level": "中风险",
+        "possible_causes": "长期暴露在潮湿、盐雾或雨水环境中，表面防腐层老化后容易出现锈蚀。",
+        "impact_analysis": "锈蚀会削弱金具机械强度，长期发展可能影响避雷线悬挂稳定性和线路防雷可靠性。",
+        "inspection_steps": ["确认锈蚀范围、深度和位置", "检查连接螺栓、销钉和挂点是否松动", "评估同杆塔相邻金具是否存在同类问题"],
+        "repair_actions": ["记录缺陷位置并纳入检修计划", "轻微锈蚀进行除锈和防腐处理", "严重锈蚀或变形时更换金具"],
+        "safety_notes": ["作业前确认避雷线和相邻带电体安全距离", "高处作业应设置防坠落措施"],
+        "tools_required": ["除锈工具", "防腐涂料", "扳手套装", "测厚工具", "拍照终端"],
+        "suggested_deadline": "7日内安排复核和处理计划",
+        "work_order_priority": "计划检修"
+      }
+    },
+    "polymer_insulator_upper_ring": {
+      "rust": {
+        "fault_name_cn": "锈蚀",
+        "risk_level": "中风险",
+        "possible_causes": "复合绝缘子上端挂环受潮湿、污染和防腐层损伤影响，金属连接部位可能产生锈蚀。",
+        "impact_analysis": "锈蚀可能影响挂环连接强度，继续发展会增加绝缘子串连接失效风险。",
+        "inspection_steps": ["复核挂环锈蚀面积和连接状态", "检查绝缘子伞裙是否破损、老化或污染", "确认金具连接处是否有异常变形"],
+        "repair_actions": ["轻微锈蚀进行清理和防腐", "连接强度受影响时安排更换挂环或相关金具", "维修后复检连接紧固状态"],
+        "safety_notes": ["禁止在未确认安全措施前触碰金属连接部位", "高空作业应使用合格防坠装备"],
+        "tools_required": ["绝缘防护用品", "除锈工具", "防腐材料", "扭矩扳手", "巡检终端"],
+        "suggested_deadline": "7日内复核，按检修计划处理",
+        "work_order_priority": "计划检修"
+      }
+    },
+    "clamp": {
+      "rust": {
+        "fault_name_cn": "锈蚀",
+        "risk_level": "中风险",
+        "possible_causes": "线夹长期受雨水、潮湿环境和导线振动影响，表面防腐层损伤后出现锈蚀。",
+        "impact_analysis": "线夹锈蚀可能影响导线夹持力和接触可靠性，严重时可能导致发热、松动或机械失效。",
+        "inspection_steps": ["检查线夹锈蚀范围和紧固状态", "观察导线是否有磨损、散股或发热痕迹", "结合红外或历史记录判断是否持续恶化"],
+        "repair_actions": ["记录缺陷并安排除锈防腐", "紧固松动连接件", "严重锈蚀或夹持力不足时更换线夹"],
+        "safety_notes": ["保持与带电导线安全距离", "处理前确认线路运行方式和安全措施"],
+        "tools_required": ["除锈工具", "防腐材料", "扳手套装", "红外测温仪", "拍照终端"],
+        "suggested_deadline": "7日内复核并制定处理计划",
+        "work_order_priority": "计划检修"
+      },
+      "bird_nest": {
+        "fault_name_cn": "鸟巢",
+        "risk_level": "高风险",
+        "possible_causes": "鸟类在杆塔和线夹附近筑巢，枯枝、金属丝或潮湿异物堆积形成隐患。",
+        "impact_analysis": "鸟巢异物可能造成相间短路、接地放电或线路跳闸，雨雾天气风险进一步升高。",
+        "inspection_steps": ["确认鸟巢位置、大小和与带电体距离", "检查是否有金属丝、潮湿树枝等高风险异物", "评估是否需要立即停电清理"],
+        "repair_actions": ["尽快安排清理异物", "必要时安装防鸟装置", "清理后复拍确认无残留"],
+        "safety_notes": ["禁止直接接触靠近带电体的鸟巢", "清理前落实停电或安全隔离措施", "注意高空坠物和作业人员防坠落"],
+        "tools_required": ["绝缘操作杆", "防鸟装置", "安全带", "绝缘手套", "清理工具", "拍照终端"],
+        "suggested_deadline": "24小时内处理或制定停电清理计划",
+        "work_order_priority": "紧急"
+      }
+    },
+    "suspension_yoke_plate": {
+      "rust": {
+        "fault_name_cn": "锈蚀",
+        "risk_level": "中风险",
+        "possible_causes": "悬垂联板长期受雨水冲刷、污染物附着和防腐层老化影响，金属表面产生锈蚀。",
+        "impact_analysis": "锈蚀可能降低联板承载能力，影响悬垂串受力可靠性，严重时存在连接失效风险。",
+        "inspection_steps": ["复核联板锈蚀面积和深度", "检查螺栓、销钉、开口销是否完整", "确认悬垂串受力和姿态是否异常"],
+        "repair_actions": ["轻微锈蚀进行除锈和防腐", "严重锈蚀时安排更换联板", "处理后复核连接件状态"],
+        "safety_notes": ["高处作业前确认防坠措施", "更换承力部件前制定专项作业方案"],
+        "tools_required": ["除锈工具", "防腐材料", "扳手套装", "备用联板", "安全带"],
+        "suggested_deadline": "7日内复核，按计划检修",
+        "work_order_priority": "计划检修"
+      }
+    }
+  }
+}

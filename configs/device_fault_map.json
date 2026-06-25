@@ -1,0 +1,7 @@
+{
+  "glass_insulator": ["good", "missing_cap"],
+  "lightning_suspension_fitting": ["good", "rust"],
+  "polymer_insulator_upper_ring": ["good", "rust"],
+  "clamp": ["good", "rust", "bird_nest"],
+  "suspension_yoke_plate": ["good", "rust"]
+}

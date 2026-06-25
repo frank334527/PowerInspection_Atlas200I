@@ -1,0 +1,38 @@
+{
+  "good": {
+    "name_cn": "正常",
+    "risk_level": "正常",
+    "risk_color": "green",
+    "aliases": ["normal", "good"]
+  },
+  "missing_cap": {
+    "name_cn": "缺帽",
+    "risk_level": "高风险",
+    "risk_color": "red",
+    "aliases": ["missing_cap"]
+  },
+  "rust": {
+    "name_cn": "锈蚀",
+    "risk_level": "中风险",
+    "risk_color": "orange",
+    "aliases": ["rust"]
+  },
+  "corrosion": {
+    "name_cn": "腐蚀",
+    "risk_level": "中风险",
+    "risk_color": "orange",
+    "aliases": ["corrosion"]
+  },
+  "bird_nest": {
+    "name_cn": "鸟巢",
+    "risk_level": "高风险",
+    "risk_color": "red",
+    "aliases": ["bird_nest"]
+  },
+  "peeling_paint": {
+    "name_cn": "掉漆",
+    "risk_level": "中风险",
+    "risk_color": "orange",
+    "aliases": ["peeling_paint", "peeling-paint"]
+  }
+}

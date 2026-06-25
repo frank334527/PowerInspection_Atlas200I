@@ -1,0 +1,27 @@
+{
+  "glass_insulator": {
+    "name_cn": "玻璃绝缘子",
+    "category": "绝缘子",
+    "aliases": ["glass-insulator", "glass insulator"]
+  },
+  "lightning_suspension_fitting": {
+    "name_cn": "避雷线悬垂金具",
+    "category": "金具",
+    "aliases": ["lightning-rod-suspension", "lightning_rod_suspension"]
+  },
+  "polymer_insulator_upper_ring": {
+    "name_cn": "复合绝缘子上端挂环",
+    "category": "绝缘子",
+    "aliases": ["polymer-insulator-upper-shackle", "polymer_insulator_upper_shackle"]
+  },
+  "clamp": {
+    "name_cn": "线夹",
+    "category": "线夹",
+    "aliases": ["vari-grip", "clamp", "line-clamp", "line_clamp"]
+  },
+  "suspension_yoke_plate": {
+    "name_cn": "悬垂联板",
+    "category": "联板",
+    "aliases": ["yoke-suspension", "suspension-yoke-plate", "suspension-plate", "suspension_plate"]
+  }
+}

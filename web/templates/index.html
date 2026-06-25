@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电力智能巡检综合管理平台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <h1>电力智能巡检综合管理平台</h1>
+        <p> <span id="currentTime">--:--:--</span></p>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="voiceCommandBtn" class="voice-button">语音指令</button>
+        <button type="button" id="speakResultBtn" class="secondary">播报结果</button>
+      </div>
+    </header>
+
+    <nav class="section-nav" aria-label="页面分区导航">
+      <a href="#overview">运行总览</a>
+      <a href="#detect">图像检测</a>
+      <a href="#history">历史记录</a>
+    </nav>
+
+    <main class="main-content">
+      <section class="panel overview-panel" id="overview">
+        <div class="section-title">
+          <div>
+            <span>运行总览</span>
+            <h2>平台运行状态</h2>
+          </div>
+        </div>
+        <div class="overview-grid">
+          <article class="metric-card">
+            <span>今日检测</span>
+            <strong id="todayInspectionCount">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>累计检测</span>
+            <strong id="totalInspectionCount">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>缺陷数量</span>
+            <strong id="defectCount">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>高风险告警</span>
+            <strong class="danger-text" id="highRiskCount">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>待处理记录</span>
+            <strong id="pendingRecordCount">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>平均置信度</span>
+            <strong id="avgConfidence">0.000</strong>
+          </article>
+        </div>
+        <div class="chart-grid">
+          <article class="chart-card">
+            <h3>风险等级分布</h3>
+            <canvas id="riskChart"></canvas>
+          </article>
+          <article class="chart-card">
+            <h3>故障类型分布</h3>
+            <canvas id="faultChart"></canvas>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel detect-panel" id="detect">
+        <div class="section-title">
+          <div>
+            <span>智能检测</span>
+            <h2>图像采集与智能检测</h2>
+          </div>
+          <small id="simulationBadge" hidden>模拟结果</small>
+        </div>
+
+        {% if error %}
+        <div class="inline-alert">{{ error }}</div>
+        {% endif %}
+
+        <div class="command-row">
+          <div class="upload-form">
+            <label class="file-picker" id="imagePickerLabel" tabindex="0">
+              <input type="file" id="imageInput" name="images" multiple accept="image/*">
+              <span>选择图片（单张/多张）</span>
+            </label>
+            <button type="button" id="startDetectBtn">开始检测</button>
+            <span class="selected-status" id="selectedImagesStatus">等待选择图片。</span>
+          </div>
+          <div class="camera-actions">
+            <button type="button" id="openCameraBtn">接入摄像头</button>
+            <button type="button" id="snapshotBtn" class="secondary" disabled>抓拍检测</button>
+            <button type="button" id="startRealtimeBtn" class="secondary" disabled>开始实时巡检</button>
+            <button type="button" id="stopRealtimeBtn" class="danger" disabled>停止巡检</button>
+          </div>
+        </div>
+        <div class="voice-status" id="voiceStatus">可使用语音指令：开始检测、开始实时巡检、停止巡检、选择图片、播报结果。</div>
+
+        <div class="detect-grid">
+          <article class="image-card">
+            <h3>原始图像 / 摄像头画面</h3>
+            <div class="media-frame">
+              <video id="cameraVideo" autoplay playsinline muted></video>
+              <img id="serverCameraStream" src="" alt="开发板摄像头画面" hidden>
+              <img id="originalImage" src="" alt="原始巡检图像" hidden>
+              <canvas id="captureCanvas" hidden></canvas>
+              <div class="empty-media" id="originalPlaceholder">等待选择图像或接入摄像头</div>
+            </div>
+            <div class="result-pager" id="resultPager" hidden>
+              <button type="button" id="prevResultBtn" class="secondary">上一张</button>
+              <span id="resultPageLabel">1 / 1</span>
+              <div class="page-numbers" id="resultPageNumbers"></div>
+              <button type="button" id="nextResultBtn" class="secondary">下一张</button>
+            </div>
+          </article>
+
+          <article class="image-card">
+            <h3>检测结果图</h3>
+            <div class="media-frame">
+              <img id="resultImage" src="" alt="检测结果图" hidden>
+              <div class="empty-media" id="resultPlaceholder">执行检测后显示结果图</div>
+            </div>
+          </article>
+
+          <aside class="result-card">
+            <div class="result-head">
+              <h3>识别结果</h3>
+              <span class="risk-badge risk-default" id="riskBadge">待检测</span>
+            </div>
+            <dl class="result-list">
+              <div><dt>图像来源</dt><dd id="imageSource">-</dd></div>
+              <div><dt>设备类型</dt><dd id="deviceName">-</dd></div>
+              <div><dt>故障类型</dt><dd id="faultName">-</dd></div>
+              <div><dt>置信度</dt><dd id="confidence">-</dd></div>
+              <div><dt>风险等级</dt><dd id="riskLevel">-</dd></div>
+              <div><dt>处理状态</dt><dd id="processingStatus">-</dd></div>
+              <div><dt>检测时间</dt><dd id="detectTime">-</dd></div>
+            </dl>
+            <div class="result-advice" id="adviceSummary">
+              <div class="result-advice-head">
+                <div class="result-advice-title">
+                  <h4>维修建议</h4>
+                  <small id="adviceSourceBadge">未生成</small>
+                </div>
+                <div class="result-advice-actions">
+                  <button type="button" id="copyAdviceBtn" class="secondary" disabled>复制建议</button>
+                  <button type="button" id="speakAdviceBtn" class="secondary" disabled>语音播报</button>
+                </div>
+              </div>
+              <p id="displayedAdvice">检测完成后生成维修建议。</p>
+            </div>
+          </aside>
+        </div>
+
+      </section>
+
+      <section class="panel history-panel" id="history">
+        <div class="section-title">
+          <div>
+            <span>历史管理</span>
+            <h2>历史巡检记录</h2>
+          </div>
+          <div class="history-actions">
+            <button type="button" class="secondary" id="refreshRecordsBtn">刷新记录</button>
+            <button type="button" class="danger" id="deleteSelectedRecordsBtn">批量删除</button>
+          </div>
+        </div>
+        <div class="history-toolbar">
+          <label>处理状态
+            <select id="recordStatusFilter">
+              <option value="">全部</option>
+              <option value="待处理">待处理</option>
+              <option value="已处理">已处理</option>
+              <option value="无需处理">无需处理</option>
+            </select>
+          </label>
+          <label>风险等级
+            <select id="recordRiskFilter">
+              <option value="">全部</option>
+              <option value="正常">正常</option>
+              <option value="中风险">中风险</option>
+              <option value="高风险">高风险</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="selectAllRecords" aria-label="全选记录"></th>
+                <th>检测时间</th>
+                <th>图像缩略图</th>
+                <th>设备类型</th>
+                <th>故障类型</th>
+                <th>置信度</th>
+                <th>风险等级</th>
+                <th>处理状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody">
+              <tr><td colspan="9">正在加载巡检记录...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script id="initial-result-data" type="application/json">{{ result|tojson if result else 'null' }}</script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
